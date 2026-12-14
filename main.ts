@@ -7,6 +7,18 @@ const entry = [
   "Swap bracketed slots only; keep order, lens and negatives fixed for a consistent catalog.",
 ].join("\n");
 
+// Gate guard: under 120 words and at most 780 characters, no stray whitespace.
+const wordCount = entry.split(/\s+/).filter(Boolean).length;
+if (
+  entry.length === 0 ||
+  entry.length > 780 ||
+  wordCount >= 120 ||
+  entry !== entry.trim() ||
+  /\t/.test(entry)
+) {
+  throw new Error("entry violates the 120-word / 780-character gate");
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), entry + "\n", "utf8");
